@@ -2,7 +2,8 @@
 ## Background
 This study extends the work by T. Maavara ([2017](https://uwspace.uwaterloo.ca/bitstreams/913ea8ce-6189-48fa-9cfb-6dc0af6f3ccc/download), [2020](https://idp.nature.com/authorize/casa?redirect_uri=https://www.nature.com/articles/s43017-019-0019-0&casa_token=dpH48pIrrf0AAAAA:_HYPQfPccu38GWoLdLyiKPrFNCkc24pAU_XzmnmVhPW3PyZh72HsVTQ7x0jmbpaKf55WnLc-0zIiMbRr)).
 The aim is to assess nutrient cycling in European dams under various environmental flow management scenarios. This repository shall contain all scripts necessary to preprocess input data, perform the modelling and the final analyses.
-
+## Model Outputs
+can be found on zenodo [Lauerwald, R., Wittekind, C. and Strauch, M. (2026) ‘EuroFlow - Eflows from European dams’](https://doi.org/10.5281/zenodo.25558886)
 ## Contents
 The following details the contents of this repo and the modelling steps performed by individual scripts.
 ### Modelling scripts:

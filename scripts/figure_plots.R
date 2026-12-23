@@ -67,7 +67,7 @@ RT= data.frame(damID = sr[,1], RT = RT)
 yo = ret %>% left_join(RT, by = "damID")
 
 # AB1 plot 1000X800
-ggplot(yo,  aes(x =`scenario -1` , y =`scenario 0` ))+
+# ggplot(yo,  aes(x =`scenario -1` , y =`scenario 0` ))+
 
   geom_point(size=3)+theme_bw() +
   
@@ -589,8 +589,8 @@ for(scen in scens){
     scale_y_continuous(limits = c(-66,250))+
     
     scale_x_continuous(limits = c(-66,250))+
-    xlab("Change during dry season (%)") +
-    ylab("Change during wet season (%)")
+    xlab("Change during low flow season (%)") +
+    ylab("Change during high flow season (%)")
   
 }
 
@@ -606,12 +606,12 @@ yo %>% select(-damID)%>% filter(if_any(everything(), ~ abs(.x) > 250)) %>%  nrow
 
 ## FG - changes in denit and nitrogen fixation in dry and wet season ###########
 # FG1 - denitrification
-v =  pull_scen_var(vars = "fixation",stat = sum, resolution = "dam", dry_vs_wet = "wet")
+v =  pull_scen_var(vars = "denitrification",stat = sum, resolution = "dam", dry_vs_wet = "wet")
 denw =  df_dam(v)
 
 denw = pct_vs_scenario0(denw, suffix = "_denw")
 
-v =  pull_scen_var(vars = "fixation",stat = sum, resolution = "dam", dry_vs_wet = "dry")
+v =  pull_scen_var(vars = "denitrification",stat = sum, resolution = "dam", dry_vs_wet = "dry")
 dend =  df_dam(v)
 
 dend = pct_vs_scenario0(dend, suffix = "_dend")
@@ -664,8 +664,8 @@ for(scen in scens){
     
     scale_x_continuous(limits = c(-90,126))+
     # scale_color_discrete(name = "Process", labels = c("Denitrification", "Nitrogen fixation"), palette = c("#7B0178","#005B4E" ))+
-    xlab("Change during dry season (%)") +
-    ylab("Change during wet season (%)")
+    xlab("Change during low flow season (%)") +
+    ylab("Change during high flow season (%)")
   
 }
 legend_only <- cowplot::get_legend(leg) #create leg element above manually
@@ -768,11 +768,12 @@ for(scen in scens){
           legend.text = element_text(size=13.5),
           legend.title = element_text(size=15))+
     scale_y_continuous(limits = c(-100,100))+
+    scale_x_continuous(limits = c(-120,110))+
     
     # scale_x_continuous(limits = c(-1000,1000),trans = custom_trans(),breaks = c(-100,-50,0,50,100),
                        # labels = function(x) ifelse(abs(x) >= 1000, paste0(x / 1000, "k"), x))+
-    xlab("Change during dry season (%)") +
-    ylab("Change during wet season (%)")
+    xlab("Change during low flow season (%)") +
+    ylab("Change during high flow season (%)")
   
 }
 
@@ -1061,7 +1062,6 @@ ggplot(den,  aes(x = `scenario -1` , y =`scenario 0` ))+
 
 ## JK - changes in burial, high and low flow (A3 is the same for Phosphorus) #######
 
-
 v =  pull_scen_var(vars = "F_Nb_Rs_r",stat = sum, resolution = "dam", dry_vs_wet = "wet")
 a = df_dam(v)
 burw = pct_vs_scenario0(a, suffix = "_wet")
@@ -1071,7 +1071,8 @@ a = df_dam(v)
 burd = pct_vs_scenario0(a, suffix = "_dry")
   
 yo = burw %>% left_join(burd, by = "damID") ; range(yo[,1:7]); range(yo[,9:15])
-
+names(yo)
+range(yo[,-c(1:7)])
 # JK plot
 sc = list()
 
@@ -1105,11 +1106,11 @@ for(scen in scens){
           legend.position = "none",
           legend.text = element_text(size=13.5),
           legend.title = element_text(size=15))+
-    scale_y_continuous(limits = c(-90,40), breaks = seq(-80,40,20))+
+    scale_y_continuous(limits = c(-90,40), breaks = seq(-80,40,40))+ 
     
-    scale_x_continuous(limits = c(-90,90),breaks = seq(-80,80,20))+
-    xlab("Change during dry season (%)") +
-    ylab("Change during wet season (%)")
+    scale_x_continuous(limits = c(-90,90),breaks = seq(-80,80,40))+ #-90,105 P burial
+    xlab("Change during low flow season (%)") +
+    ylab("Change during high flow season (%)")
   
 }
 
@@ -1118,7 +1119,6 @@ m <- matrix(c(1, 2, 3,4,
               5, 6, 7,8), ncol=4, byrow=TRUE)
 
 grid.arrange(grobs = sc, layout_matrix = m)  #1000x500/1600x800 with 9 landscape, 1200x850 with 9 square 
-
 
 
 ## A1 - comparison total N fluxes (bur + den - fix) scenario 0 vs. -1  ######

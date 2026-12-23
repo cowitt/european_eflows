@@ -2,8 +2,6 @@
 .Rhistory
 .RData
 .Ruserdata
-output/
-data/
 scripts/script_eflow_code_merging.R
 scripts/removal_reasons.R
 scripts/last_outlier_check.R

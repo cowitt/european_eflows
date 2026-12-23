@@ -18,7 +18,6 @@ for(scen in c(-1,0,1,2,3,4,5,6,7)){
   print(scen);gc()
   scena[[paste0("scenario ",scen)]] = readRDS(paste("results_scen/sim_all_boxm_seasT_resOP_scen",scen,".RDS",sep=""))
 }
-
 #load required input
 
  ##routing scheme
@@ -202,6 +201,7 @@ for(scen in c(-1,0,1,2,3,4,5,6,7)){
                 stat(allres3[res, no_spinup])
             })
           }else{
+          
             vp = sapply(dams_char, function(res){stat(allres[res, no_spinup])})
           }
         }
